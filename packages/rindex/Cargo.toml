@@ -1,0 +1,18 @@
+[package]
+name = "rindex"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[lib]
+name = "rindex"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.27.0", features = ["extension-module", "macros"] }
+numpy = "0.27.0"
+ndarray = { version = "0.15.6" }
+ndarray-npy = "0.8.1"
+rand = { version = "0.8.5", features = ["std"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

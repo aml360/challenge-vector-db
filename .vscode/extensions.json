@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "aaron-bond.better-comments",
+        "irongeek.vscode-env",
+        "tamasfe.even-better-toml",
+        "charliermarsh.ruff"
+    ]
+}

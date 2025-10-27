@@ -1,0 +1,8 @@
+{
+  // Point rust-analyzer at the Rust crate inside the monorepo
+  "rust-analyzer.linkedProjects": ["packages/rindex/Cargo.toml"],
+  // Enable proc macros so PyO3 macros expand correctly
+  "rust-analyzer.procMacro.enable": true,
+  // Keep targets inside the crate to avoid root-level target dir confusion
+  "rust-analyzer.cargo.targetDir": "packages/rindex/target"
+}

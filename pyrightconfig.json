@@ -1,0 +1,19 @@
+{
+  "typeCheckingMode": "recommended",
+  "venv": ".venv",
+  "venvPath": ".",
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "packages/core/src",
+        "packages/api/src",
+        "packages/sdk/src",
+        "packages/rindex"
+      ]
+    }
+  ],
+  // Override default type checking rules (more strict than 'recommended' mode)
+  "reportImplicitOverride": "error",
+  "reportMissingParameterType": "error"
+}

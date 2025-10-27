@@ -1,0 +1,11 @@
+[project]
+name = "dashboard"
+version = "0.1.0"
+requires-python = "~=3.13.0"
+dependencies = ["streamlit>=1.39.0", "sdk", "sentence-transformers>=2.7.0"]
+
+[tool.uv.sources]
+sdk = { workspace = true }
+
+[tool.poe.tasks]
+dashboard = "streamlit run src/app.py"

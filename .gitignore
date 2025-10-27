@@ -1,0 +1,5 @@
+.ruff_cache/
+*egg-info/
+*.pyc
+data/
+target/

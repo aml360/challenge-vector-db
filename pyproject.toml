@@ -1,0 +1,157 @@
+[project]
+name = "vector-db-stackai"
+version = "0.1.0"
+requires-python = "~=3.13.0"
+dependencies = ["more-itertools>=9.0.0"]
+
+
+[tool.uv.workspace]
+members = ["packages/*"]
+exclude = ["**/__pycache__"]
+
+[tool.uv.sources]
+core = { workspace = true }
+api = { workspace = true }
+sdk = { workspace = true }
+rindex = { workspace = true }
+
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.29.1",
+    "poethepoet>=0.34.0",
+    "pre-commit>=4.2.0",
+    "pytest-asyncio>=0.26.0",
+    "pytest-dotenv>=0.5.2",
+    "pytest>=8.3.5",
+    "ruff>=0.11.4",
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    # unused arguments
+    "ARG",
+    # flake8-bugbear
+    "B",
+    # mccabe
+    "C90",
+    # flake8-comprehensions
+    "C4",
+    # flake8-docstrings
+    "D200",
+    "D212",
+    # pycodestyle errors
+    "E",
+    # Pyflakes
+    "F",
+    # flake8-future-annotations
+    "FA",
+    # FastAPI
+    "FAST",
+    # PEP8 formatting
+    "FURB",
+    # isort
+    "I",
+    # PEP8 naming
+    "N",
+    # pylint errors
+    "PLE",
+    # pylint warnings
+    "PLW",
+    # pylint refactor
+    "PLR",
+    # flake8-use-pathlib
+    "PTH",
+    # flake8-performance
+    "PERF",
+    # ruff
+    "RUF",
+    # unused-noqa
+    "RUF100",
+    # flake8-simplify
+    "SIM",
+    # flake8-type-checking
+    "TC001",
+    "TC002",
+    "TC003",
+    "TC004",
+    "TC005",
+    "TC007",
+    # flake8-tidy-imports
+    "TID",
+    # pyupgrade
+    "UP",
+    # pycodestyle warnings
+    "W",
+]
+ignore = [
+    # mutable defaults
+    "B006",
+    # function calls in defaults
+    "B008",
+    # Line too long
+    "E501",
+    # To avoid:
+    "COM812",
+    # pylint refactor "too many rules"
+    "PLR0904",
+    "PLR0911",
+    "PLR0912",
+    "PLR0913",
+    "PLR0914",
+    "PLR0915",
+    "PLR0916",
+    "PLR0917",
+    "PLR1702",
+    "PLR2004",
+    "PLR6301",
+]
+
+# Long story short, absolute imports gives less headaches
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+# Indicate that BaseModel subclasses need runtime annotations, so Ruff's
+# flake8-type-checking plugin (TC00x rules) will not push their imports
+# into `if TYPE_CHECKING` blocks.
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+
+#! Toml schema may say include is not valid for the cwd property. But it's valid.
+# See official documentation: https://poethepoet.natn.io/guides/include_guide.html#setting-a-working-directory-for-included-tasks
+[tool.poe]
+include = [
+    { path = "packages/core/pyproject.toml", cwd = "packages/core" },
+    { path = "packages/api/pyproject.toml", cwd = "packages/api" },
+    { path = "packages/sdk/pyproject.toml", cwd = "packages/sdk" },
+    { path = "packages/rindex/pyproject.toml", cwd = "packages/rindex" },
+    { path = "packages/streamlit/pyproject.toml", cwd = "packages/streamlit" },
+]
+
+
+[tool.poe.tasks]
+format = ["format_ruff", "fix_imports"]
+format_ruff = "ruff format ${PWD}"
+lint = "ruff check --fix ${PWD}"
+fix_imports = "ruff check --select I --fix ${PWD}"
+test = { sequence = [
+    { cmd = "poe -C packages/core core-test" },
+    { cmd = "poe -C packages/api api-test" },
+    { cmd = "poe -C packages/sdk sdk-test" },
+], ignore_fail = "return_non_zero" }
+typecheck = "basedpyright ${PWD}"
+pre-commit = { sequence = [
+    "lint --unsafe-fixes",
+    "format",
+    "test",
+    "typecheck --level=error",
+], ignore_fail = "return_non_zero" }
+all = [
+    { ref = "format" },
+    { ref = "lint" },
+    { ref = "typecheck" },
+    { ref = "test" },
+]
